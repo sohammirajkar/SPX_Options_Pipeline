@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SPX Options Pipeline</title>
+</head>
+<body>
+  <h1>SPX Options Pipeline</h1>
+  <form method="POST">
+    Symbol: <input type="text" name="symbol" value="^GSPC"><br>
+    Start Date: <input type="date" name="start" value="2020-01-01"><br>
+    End Date: <input type="date" name="end" value="2025-01-01"><br>
+    Interval: <select name="interval">
+      <option value="1d">1 Day</option>
+      <option value="1wk">1 Week</option>
+      <option value="1mo">1 Month</option>
+    </select><br>
+    Run Monte Carlo? <input type="checkbox" name="montecarlo"><br>
+    <input type="submit" value="Generate">
+  </form>
+  {% if chart %}
+    <h2>Bar Chart</h2>
+    <img src="/{{ chart }}" width="800">
+  {% endif %}
+  {% if mc %}
+    <h2>Monte Carlo Simulation</h2>
+    <img src="/{{ mc }}" width="800">
+  {% endif %}
+</body>
+</html>
